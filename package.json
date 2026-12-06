@@ -1,0 +1,27 @@
+{
+  "name": "vainilla-drinks",
+  "version": "1.0.0",
+  "description": "Sitio estático de Vainilla Drinks: portada y carta de tragos con filtros, detalle, carrito y consulta por WhatsApp.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "daisyui": "^5.8.3",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
