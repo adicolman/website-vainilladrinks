@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Scaffolding (Git + Vue + Vite + Tailwind + daisyUI) | ✅ commit `174f408` |
 | 2 | Datos del catálogo, fotos y lógica de filtros/paginación | ✅ commit `63feeaf` |
-| 3 | Store del carrito | ⬜ pendiente |
+| 3 | Store del carrito | ✅ commit `3f73a41` |
 | 4 | Utilidad de WhatsApp y configuración | ⬜ pendiente |
 | 5 | Componentes DrinkCard y QtyStepper | ⬜ pendiente |
 | 6 | Shell del sitio y portada `/` | ⬜ pendiente |
