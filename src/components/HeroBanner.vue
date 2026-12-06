@@ -12,7 +12,7 @@
 
     <div class="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-16">
       <div class="py-12 lg:flex lg:h-[650px] lg:items-center lg:py-0">
-        <div class="max-w-[640px]">
+        <div>
           <p class="text-[12px] font-bold uppercase tracking-wide text-[#12396E]">
             HECHOS PARA DISFRUTAR. HECHOS PARA VOS.
           </p>
@@ -21,7 +21,7 @@
             UN SORBO.<br />OTRA ONDA.
           </h1>
 
-          <p class="mt-10 text-[15px] leading-relaxed text-[#12396E] lg:text-[16px]">
+          <p class="mt-10 max-w-[520px] text-[15px] leading-relaxed text-[#12396E] lg:text-[16px]">
             Tragos que sorprenden, sabores que se quedan.<br />
             Elegí el tuyo y poné el resto del mundo en pausa.
           </p>
