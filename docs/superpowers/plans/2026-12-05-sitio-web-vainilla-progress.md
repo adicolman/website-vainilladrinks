@@ -7,7 +7,7 @@
 
 | # | Tarea | Estado |
 |---|---|---|
-| 1 | Scaffolding (Git + Vue + Vite + Tailwind + daisyUI) | ⏳ en curso |
+| 1 | Scaffolding (Git + Vue + Vite + Tailwind + daisyUI) | ✅ commit `174f408` |
 | 2 | Datos del catálogo, fotos y lógica de filtros/paginación | ⬜ pendiente |
 | 3 | Store del carrito | ⬜ pendiente |
 | 4 | Utilidad de WhatsApp y configuración | ⬜ pendiente |
