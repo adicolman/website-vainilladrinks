@@ -8,7 +8,7 @@
 | # | Tarea | Estado |
 |---|---|---|
 | 1 | Scaffolding (Git + Vue + Vite + Tailwind + daisyUI) | ✅ commit `174f408` |
-| 2 | Datos del catálogo, fotos y lógica de filtros/paginación | ⬜ pendiente |
+| 2 | Datos del catálogo, fotos y lógica de filtros/paginación | ✅ commit `63feeaf` |
 | 3 | Store del carrito | ⬜ pendiente |
 | 4 | Utilidad de WhatsApp y configuración | ⬜ pendiente |
 | 5 | Componentes DrinkCard y QtyStepper | ⬜ pendiente |
@@ -22,6 +22,16 @@
 
 - Repo nuevo `git init -b main` en la raíz del proyecto (no había repositorio previo; worktree no aplica).
 - Usuario configuró email/name local de git para los commits.
+- `vue-router` instalado en **v5** (el plan preveía v4): API verificada compatible (`createRouter`, `createWebHistory`, `useRoute`, `useRouter`).
+- **Task 2:** las 9 fotos se generan con `scripts/recortar-fotos.ps1` (System.Drawing, sin dependencias) y se verificaron visualmente — 8 tragos en el orden correcto + hero. El script evita literales no-ASCII porque PowerShell 5.1 lee los `.ps1` como ANSI sin BOM (la `ñ` de la carpeta se rompía); la ruta se descubre por comodín.
+
+### Discrepancias plan ↔ maqueta (resueltas al transcribir el copy)
+
+1. **Etiqueta de categoría en la tarjeta:** la tarjeta del Mojito dice `CLÁSICO` (singular) pero el chip de filtro dice `Clásicos`. → `Trago` tiene dos campos: `categoria` (canónico, coincide con `categorias`) y `etiqueta` (verbatim de la tarjeta).
+2. **Búsqueda y orden en la maqueta:** el frame de carta incluye un input "Buscar un sabor o ingrediente" y "Ordenar por: Recomendados ↓", pero **no están en el alcance aprobado** (el spec funcional dice solo "filtros por tipo de trago" y el diseño aprobado lista chips + paginación). → No se implementan.
+3. **Textos del carrito distintos por breakpoint:** escritorio usa "Podés revisar las cantidades antes de consultar." arriba del CTA y "Es una consulta, no una compra." abajo; móvil invierte y usa "Revisá las cantidades antes de consultar." → resolver con variantes responsivas (Task 9).
+4. **Precio en el popup de detalle:** escritorio = `$6.500` + línea "Precio ilustrativo"; móvil = `$6.500 · ilustrativo` → resolver con variantes responsivas (Task 8).
+5. **El plan mencionaba el aviso "La consulta se revisa y se envía desde WhatsApp.", que NO existe en la maqueta.** → usar solo textos verbatim.
 
 ## Cambios pendientes / diferidos
 
