@@ -3,18 +3,29 @@
 /**
  * Filtra el catálogo por categoría.
  * - 'Todos' (o categoría vacía/ausente) devuelve la lista completa.
- * - La comparación ignora mayúsculas/minúsculas y espacios.
+ * - La comparación ignora mayúsculas, acentos y espacios: la URL usa slugs
+ *   ('clasicos', 'sin-alcohol') mientras los datos guardan 'Clásicos'.
  * - Una categoría que no coincide con ninguna devuelve una lista vacía.
  *
  * @param {Array} lista catálogo completo
- * @param {string} categoria valor del chip de filtro
+ * @param {string} categoria valor del chip de filtro o slug de la URL
  * @returns {Array} tragos filtrados, conservando el orden original
  */
 export function filtrarPorCategoria(lista, categoria) {
   if (!categoria) return lista
-  const buscado = String(categoria).trim().toLowerCase()
+  const buscado = normalizar(categoria)
   if (buscado === 'todos') return lista
-  return lista.filter((t) => String(t.categoria).trim().toLowerCase() === buscado)
+  return lista.filter((t) => normalizar(t.categoria) === buscado)
+}
+
+/** Minúsculas sin acentos y con guiones unificados: 'Sin alcohol' y 'sin-alcohol' → 'sin alcohol'. */
+function normalizar(valor) {
+  return String(valor)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[-\s]+/g, ' ')
 }
 
 /**

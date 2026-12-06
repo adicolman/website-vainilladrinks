@@ -8,6 +8,14 @@ describe('smoke', () => {
     router.push('/')
     await router.isReady()
     const wrapper = mount(App, { global: { plugins: [router] } })
-    expect(wrapper.text()).toContain('Portada (placeholder)')
+    expect(wrapper.text()).toContain('UN SORBO.')
+    expect(wrapper.text()).toContain('Nuestra carta')
+  })
+
+  it('la app monta para una ruta desconocida sin romperse', async () => {
+    router.push('/no-existe')
+    await router.isReady()
+    const wrapper = mount(App, { global: { plugins: [router] } })
+    expect(wrapper.exists()).toBe(true)
   })
 })

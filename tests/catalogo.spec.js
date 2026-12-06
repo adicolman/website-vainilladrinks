@@ -39,6 +39,12 @@ describe('catálogo', () => {
     expect(filtrarPorCategoria(tragos, 'SIN ALCOHOL')).toHaveLength(2)
   })
 
+  it('acepta el slug de la URL (sin acentos ni espacios)', () => {
+    expect(filtrarPorCategoria(tragos, 'clasicos')).toHaveLength(1)
+    expect(filtrarPorCategoria(tragos, 'sin-alcohol')).toHaveLength(2)
+    expect(filtrarPorCategoria(tragos, 'de-autor')).toHaveLength(3)
+  })
+
   it('pagina de a 6 con 2 páginas', () => {
     const p1 = paginar(tragos, 1)
     expect(p1).toHaveLength(6)

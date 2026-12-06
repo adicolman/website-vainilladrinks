@@ -5,8 +5,21 @@
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
+@keyframes vainilla-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-[#FFF9EE] text-[#12396E] font-sans;
+    @apply bg-[#FFF9EE] text-[#12396E] font-sans antialiased;
   }
 }
