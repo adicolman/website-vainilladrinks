@@ -1,11 +1,12 @@
 <script setup>
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import DrinkDetailDialog from './components/DrinkDetailDialog.vue'
+import { ui } from './stores/ui'
 
-// El drawer del carrito se conecta en la Task 9; por ahora el header
-// emite y este manejador queda listo para recibirlo.
+// El drawer del carrito se renderiza en la Task 9; el estado ya se abre aquí.
 function abrirCarrito() {
-  /* conectado en Task 9 */
+  ui.drawerAbierto = true
 }
 </script>
 
@@ -16,5 +17,6 @@ function abrirCarrito() {
       <router-view />
     </main>
     <SiteFooter />
+    <DrinkDetailDialog />
   </div>
 </template>

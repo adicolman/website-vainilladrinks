@@ -10,11 +10,11 @@
 | 1 | Scaffolding (Git + Vue + Vite + Tailwind + daisyUI) | ✅ commit `174f408` |
 | 2 | Datos del catálogo, fotos y lógica de filtros/paginación | ✅ commit `63feeaf` |
 | 3 | Store del carrito | ✅ commit `3f73a41` |
-| 4 | Utilidad de WhatsApp y configuración | ⬜ pendiente |
-| 5 | Componentes DrinkCard y QtyStepper | ⬜ pendiente |
-| 6 | Shell del sitio y portada `/` | ⬜ pendiente |
-| 7 | Página `/tragos` | ⬜ pendiente |
-| 8 | Popup de detalle y estado global de UI | ⬜ pendiente |
+| 4 | Utilidad de WhatsApp y configuración | ✅ commit `1f874b0` |
+| 5 | Componentes DrinkCard y QtyStepper | ✅ commit `b68d6f6` |
+| 6 | Shell del sitio y portada `/` | ✅ commit `2dd235e` (+ fix `82fccc7`) |
+| 7 | Página `/tragos` | ✅ commit `2dd235e` |
+| 8 | Popup de detalle y estado global de UI | 🔵 implementado y verificado; commit pendiente |
 | 9 | Drawer de carrito y botón de WhatsApp | ⬜ pendiente |
 | 10 | 404, responsive móvil y verificación final | ⬜ pendiente |
 
@@ -24,6 +24,7 @@
 - Usuario configuró email/name local de git para los commits.
 - `vue-router` instalado en **v5** (el plan preveía v4): API verificada compatible (`createRouter`, `createWebHistory`, `useRoute`, `useRouter`).
 - **Task 2:** las 9 fotos se generan con `scripts/recortar-fotos.ps1` (System.Drawing, sin dependencias) y se verificaron visualmente — 8 tragos en el orden correcto + hero. El script evita literales no-ASCII porque PowerShell 5.1 lee los `.ps1` como ANSI sin BOM (la `ñ` de la carpeta se rompía); la ruta se descubre por comodín.
+- **Verificación visual:** el navegador integrado de Pen quedó bloqueado ("A capture is already running"), así que se usa `scripts/capturar.mjs` (Chrome headless + CDP). Pitfalls detectados y resueltos en el script: perfil único por ejecución (Chrome restaura pestañas viejas), screenshot de calentamiento antes del real (el primer frame tras navegar venía viejo) y doble `requestAnimationFrame` + espera tras abrir el popup (el compositor pinta con retardo respecto al DOM).
 
 ### Discrepancias plan ↔ maqueta (resueltas al transcribir el copy)
 
@@ -32,6 +33,7 @@
 3. **Textos del carrito distintos por breakpoint:** escritorio usa "Podés revisar las cantidades antes de consultar." arriba del CTA y "Es una consulta, no una compra." abajo; móvil invierte y usa "Revisá las cantidades antes de consultar." → resolver con variantes responsivas (Task 9).
 4. **Precio en el popup de detalle:** escritorio = `$6.500` + línea "Precio ilustrativo"; móvil = `$6.500 · ilustrativo` → resolver con variantes responsivas (Task 8).
 5. **El plan mencionaba el aviso "La consulta se revisa y se envía desde WhatsApp.", que NO existe en la maqueta.** → usar solo textos verbatim.
+6. **El plan decía que el modal de detalle incluía el aviso "Carta la ilustrativa · Sabores y precios de referencia.", pero el frame `BslYx` (detalle escritorio) NO lo contiene.** → no se incluye; solo textos verbatim del frame.
 
 ## Cambios pendientes / diferidos
 
