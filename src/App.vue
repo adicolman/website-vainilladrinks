@@ -2,9 +2,9 @@
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import DrinkDetailDialog from './components/DrinkDetailDialog.vue'
+import CartDrawer from './components/CartDrawer.vue'
 import { ui } from './stores/ui'
 
-// El drawer del carrito se renderiza en la Task 9; el estado ya se abre aquí.
 function abrirCarrito() {
   ui.drawerAbierto = true
 }
@@ -18,5 +18,6 @@ function abrirCarrito() {
     </main>
     <SiteFooter />
     <DrinkDetailDialog />
+    <CartDrawer />
   </div>
 </template>

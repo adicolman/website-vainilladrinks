@@ -14,8 +14,8 @@
 | 5 | Componentes DrinkCard y QtyStepper | ✅ commit `b68d6f6` |
 | 6 | Shell del sitio y portada `/` | ✅ commit `2dd235e` (+ fix `82fccc7`) |
 | 7 | Página `/tragos` | ✅ commit `2dd235e` |
-| 8 | Popup de detalle y estado global de UI | 🔵 implementado y verificado; commit pendiente |
-| 9 | Drawer de carrito y botón de WhatsApp | ⬜ pendiente |
+| 8 | Popup de detalle y estado global de UI | ✅ commit `68babe5` |
+| 9 | Drawer de carrito y botón de WhatsApp | 🔵 implementado y verificado; commit pendiente |
 | 10 | 404, responsive móvil y verificación final | ⬜ pendiente |
 
 ## Notas y decisiones en ejecución
@@ -34,6 +34,9 @@
 4. **Precio en el popup de detalle:** escritorio = `$6.500` + línea "Precio ilustrativo"; móvil = `$6.500 · ilustrativo` → resolver con variantes responsivas (Task 8).
 5. **El plan mencionaba el aviso "La consulta se revisa y se envía desde WhatsApp.", que NO existe en la maqueta.** → usar solo textos verbatim.
 6. **El plan decía que el modal de detalle incluía el aviso "Carta la ilustrativa · Sabores y precios de referencia.", pero el frame `BslYx` (detalle escritorio) NO lo contiene.** → no se incluye; solo textos verbatim del frame.
+7. **El plan describía el drawer sin encabezado, pero los frames `SzYS0`/`QsOfj` tienen "Tu pedido" + "N tragos seleccionados".** → se incluyen (verbatim). El contador cuenta tragos (filas), no unidades: el frame dice "2 tragos seleccionados" con cantidades 1 y 2; singular "1 trago seleccionado" es la forma mínima del plural.
+8. **El plan decía "panel lateral derecho (daisyUI drawer-end o fixed)" para ambos breakpoints, pero el frame móvil `QsOfj` es un bottom-sheet con mangito** (y=214, alto 630) y el escritorio `SzYS0` es un panel derecho bajo el header (x=940, y=104, w=500) — no cubre el header. → se implementó según los frames.
+9. **"Quitar" cambia de forma por breakpoint:** escritorio = texto al lado del stepper; móvil = pill `#F0EDDF` a la derecha. Divisores `#E3DDCE` solo entre filas (no después de la última); botón × con fondo `#F0EDDF`. → según frames.
 
 ## Cambios pendientes / diferidos
 
