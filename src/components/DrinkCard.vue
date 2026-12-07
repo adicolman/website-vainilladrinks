@@ -19,45 +19,53 @@ const etiqueta = computed(
 
 <template>
   <article
-    class="flex flex-col overflow-hidden rounded-[28px] shadow-sm"
+    class="flex flex-col overflow-hidden rounded-[20px] shadow-sm lg:rounded-[28px]"
     :style="{ backgroundColor: trago.color }"
   >
     <img
       :src="trago.foto"
       :alt="trago.nombre"
-      :class="esPortada ? 'aspect-[310/282]' : 'aspect-[416/360]'"
+      :class="esPortada ? 'aspect-[310/282]' : 'aspect-[173/142] lg:aspect-[416/360]'"
       class="w-full object-cover"
       loading="lazy"
     />
-    <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-1 flex-col p-2.5 lg:p-5">
       <p
-        :class="esPortada ? 'text-[9px]' : 'text-[10px]'"
+        :class="esPortada ? 'text-[8px] lg:text-[9px]' : 'text-[8px] lg:text-[10px]'"
         class="font-extrabold uppercase tracking-wider text-[#12396E]"
       >
         {{ etiqueta }}
       </p>
       <h3
-        :class="esPortada ? 'mt-1.5 text-[23px]' : 'mt-2 text-[27px]'"
+        :class="
+          esPortada
+            ? 'mt-0.5 text-[14px] lg:mt-1.5 lg:text-[23px]'
+            : 'mt-0.5 text-[14px] lg:mt-2 lg:text-[27px]'
+        "
         class="font-extrabold leading-tight text-[#12396E]"
       >
         {{ trago.nombre }}
       </h3>
       <p
-        :class="esPortada ? 'mt-1.5 text-[11px]' : 'mt-2 text-[12px]'"
+        :class="
+          esPortada
+            ? 'mt-1 text-[8px] lg:mt-1.5 lg:text-[11px]'
+            : 'mt-1 text-[8px] lg:mt-2 lg:text-[12px]'
+        "
         class="text-[#12396E]/80"
       >
         {{ trago.descripcion }}
       </p>
-      <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+      <div class="mt-auto flex items-center justify-between gap-2 pt-2.5 lg:gap-3 lg:pt-5">
         <span
-          :class="esPortada ? 'text-[18px]' : 'text-[20px]'"
+          :class="esPortada ? 'text-[13px] lg:text-[18px]' : 'text-[13px] lg:text-[20px]'"
           class="font-extrabold text-[#12396E]"
         >
           {{ trago.precio }}
         </span>
         <button
           type="button"
-          class="rounded-full bg-[#FFF9EE] px-5 py-2.5 text-[12px] font-bold text-[#12396E] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E]"
+          class="rounded-full bg-[#FFF9EE] px-3 py-2 text-[9px] font-bold text-[#12396E] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:px-5 lg:py-2.5 lg:text-[12px]"
           @click="emit('select', trago)"
         >
           Ver trago ↗

@@ -16,7 +16,7 @@
 | 7 | Página `/tragos` | ✅ commit `2dd235e` |
 | 8 | Popup de detalle y estado global de UI | ✅ commit `68babe5` |
 | 9 | Drawer de carrito y botón de WhatsApp | 🔵 implementado y verificado; commit pendiente |
-| 10 | 404, responsive móvil y verificación final | ⬜ pendiente |
+| 10 | 404, responsive móvil y verificación final | 🔵 implementado y verificado; commit pendiente |
 
 ## Notas y decisiones en ejecución
 
@@ -37,6 +37,10 @@
 7. **El plan describía el drawer sin encabezado, pero los frames `SzYS0`/`QsOfj` tienen "Tu pedido" + "N tragos seleccionados".** → se incluyen (verbatim). El contador cuenta tragos (filas), no unidades: el frame dice "2 tragos seleccionados" con cantidades 1 y 2; singular "1 trago seleccionado" es la forma mínima del plural.
 8. **El plan decía "panel lateral derecho (daisyUI drawer-end o fixed)" para ambos breakpoints, pero el frame móvil `QsOfj` es un bottom-sheet con mangito** (y=214, alto 630) y el escritorio `SzYS0` es un panel derecho bajo el header (x=940, y=104, w=500) — no cubre el header. → se implementó según los frames.
 9. **"Quitar" cambia de forma por breakpoint:** escritorio = texto al lado del stepper; móvil = pill `#F0EDDF` a la derecha. Divisores `#E3DDCE` solo entre filas (no después de la última); botón × con fondo `#F0EDDF`. → según frames.
+10. **La portada móvil (`qh0Of`) muestra SOLO 2 destacados + botón "Ver toda →"**, no los 6 primeros tragos del plan. → decisión del usuario: seguir el frame (2 destacados + "Ver toda →" a `/tragos`); en escritorio siguen los 6 (`MtgAv`).
+11. **El hero móvil (`qh0Of`) omite "Elegí el tuyo y poné el resto del mundo en pausa." y "Fruta de verdad / Mezclas con personalidad".** → decisión del usuario: ocultarlos en móvil; en escritorio siguen visibles (`MtgAv`).
+12. **El header móvil de los frames tiene "Ver carta" + hamburguesa** (el menú abierto no está en ningún frame). → decisión del usuario: implementar ambos; la hamburguesa abre un panel con los 3 links existentes (Inicio / Nuestra carta / El universo Vainilla). El carrito se mantiene (decisión aprobada del spec). Además el CTA "Encontrá tu favorito ↗" pasa a `lg:` para no solaparse con "Ver carta".
+13. **Chips de filtro inactivos llevan fondo `#F0EDDF`** (pill visible, no texto suelto) y en móvil se parten 3+2. Corrección de fidelidad aplicada en `FilterChips` y grids `grid-cols-2` (tarjetas 165px portada / 173px carta a 390px, exactas a los frames).
 
 ## Cambios pendientes / diferidos
 

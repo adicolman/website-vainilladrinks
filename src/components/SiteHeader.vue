@@ -1,8 +1,27 @@
 <script setup>
+import { ref, onBeforeUnmount } from 'vue'
 import { useCarrito } from '../stores/cart'
 
 defineEmits(['abrir-carrito'])
 const carrito = useCarrito()
+
+// Menú hamburguesa (frame qh0Of): los mismos 3 links de la nav desktop.
+const menuAbierto = ref(false)
+
+function toggleMenu() {
+  menuAbierto.value = !menuAbierto.value
+}
+
+function cerrarMenu() {
+  menuAbierto.value = false
+}
+
+function alPulsarTecla(e) {
+  if (e.key === 'Escape') cerrarMenu()
+}
+
+window.addEventListener('keydown', alPulsarTecla)
+onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
 </script>
 
 <template>
@@ -62,11 +81,61 @@ const carrito = useCarrito()
 
         <router-link
           to="/tragos"
-          class="hidden rounded-full bg-[#12396E] px-6 py-3.5 text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] sm:inline-block"
+          class="hidden rounded-full bg-[#12396E] px-6 py-3.5 text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:inline-block"
         >
           Encontrá tu favorito ↗
         </router-link>
+
+        <!-- CTA móvil del frame qh0Of -->
+        <router-link
+          to="/tragos"
+          class="rounded-full bg-[#12396E] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:hidden"
+        >
+          Ver carta
+        </router-link>
+
+        <!-- Hamburguesa (solo móvil): abre los 3 links de la nav -->
+        <button
+          type="button"
+          class="flex h-11 w-11 items-center justify-center rounded-full text-[#12396E] transition hover:bg-[#F0EDDF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:hidden"
+          aria-label="Abrir menú"
+          :aria-expanded="menuAbierto"
+          @click="toggleMenu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6" aria-hidden="true">
+            <path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Panel del menú móvil -->
+    <nav
+      v-if="menuAbierto"
+      class="border-t border-[#E3DDCE]/60 bg-[#FFF9EE] px-5 py-4 lg:hidden"
+      aria-label="Menú móvil"
+    >
+      <router-link
+        to="/"
+        class="block py-2.5 text-[15px] font-bold text-[#12396E] transition hover:opacity-70"
+        @click="cerrarMenu"
+      >
+        Inicio
+      </router-link>
+      <router-link
+        to="/tragos"
+        class="block py-2.5 text-[15px] font-medium text-[#12396E] transition hover:opacity-70"
+        @click="cerrarMenu"
+      >
+        Nuestra carta
+      </router-link>
+      <router-link
+        :to="{ path: '/', hash: '#universo' }"
+        class="block py-2.5 text-[15px] font-medium text-[#12396E] transition hover:opacity-70"
+        @click="cerrarMenu"
+      >
+        El universo Vainilla
+      </router-link>
+    </nav>
   </header>
 </template>

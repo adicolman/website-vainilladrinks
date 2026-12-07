@@ -63,12 +63,14 @@ function cambiarPagina(p) {
     <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-16 lg:py-12">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wide text-[#12396E]">LA CARTA</p>
-          <h1 class="mt-5 text-[36px] font-extrabold leading-tight text-[#12396E] lg:text-[54px]">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[11px]">
+            LA CARTA
+          </p>
+          <h1 class="mt-5 text-[27px] font-extrabold leading-tight text-[#12396E] lg:text-[54px]">
             ¿Cuál es tu mood hoy?
           </h1>
         </div>
-        <p class="max-w-[340px] text-[15px] leading-relaxed text-[#12396E] lg:pt-4 lg:text-right">
+        <p class="max-w-[340px] text-[11px] leading-relaxed text-[#12396E] lg:pt-4 lg:text-[15px] lg:text-right">
           Frutales, cremosos, clásicos o sin alcohol.<br />
           Hay un Vainilla para cada plan.
         </p>
@@ -78,7 +80,7 @@ function cambiarPagina(p) {
         <FilterChips :categorias="categorias" :activa="categoria" @seleccionar="seleccionar" />
       </div>
 
-      <p class="mt-9 text-[12px] text-[#12396E]">
+      <p class="mt-9 text-[10px] text-[#12396E] lg:text-[12px]">
         {{ filtrados.length }} tragos para descubrir
       </p>
 
@@ -87,7 +89,7 @@ function cambiarPagina(p) {
       </template>
 
       <template v-else>
-        <div class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6">
           <DrinkCard
             v-for="trago in visibles"
             :key="trago.id"

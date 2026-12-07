@@ -5,7 +5,9 @@
 // - Perfil único por ejecución: con perfil reutilizado, Chrome restaura pestañas
 //   viejas y la captura puede salir de la pestaña equivocada.
 // - Se mata toda instancia previa con el puerto 9333 antes de levantar la nueva.
-const [, , url, salida, jsPrevio = '', ancho = '1440', alto = '2000'] = process.argv
+const [, , url, salida, jsRaw = '-', ancho = '1440', alto = '2000'] = process.argv
+// PowerShell puede eliminar el argumento vacío ""; '-' significa "sin JS previo".
+const jsPrevio = jsRaw === '-' || jsRaw === '""' ? '' : jsRaw
 
 const { spawn, execSync } = await import('node:child_process')
 const { writeFileSync } = await import('node:fs')
@@ -125,7 +127,7 @@ console.log('url ->', loc.result?.result?.value)
 const shot = await enviar('Page.captureScreenshot', {
   format: 'png',
   clip: { x: 0, y: 0, width: Number(ancho), height: Number(alto), scale: 1 },
-  captureBeyondViewport: Number(alto) > 3000,
+  captureBeyondViewport: Number(alto) > 2000,
 })
 if (!shot.result?.data) {
   console.error('captura fallida:', JSON.stringify(shot).slice(0, 300))

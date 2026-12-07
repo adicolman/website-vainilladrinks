@@ -22,7 +22,12 @@ function esActiva(categoria) {
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-3" role="group" aria-label="Filtrar por categoría">
+  <!-- max-w móvil: el frame wcnEO parte los chips 3+2 y el ancho fija ese corte -->
+  <div
+    class="flex max-w-[283px] flex-wrap gap-2 lg:max-w-none lg:gap-3"
+    role="group"
+    aria-label="Filtrar por categoría"
+  >
     <button
       v-for="categoria in props.categorias"
       :key="categoria"
@@ -30,10 +35,10 @@ function esActiva(categoria) {
       :data-test="'chip-' + slug(categoria)"
       :aria-pressed="esActiva(categoria)"
       :class="[
-        'rounded-full px-6 py-3.5 text-[13px] font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E]',
+        'flex h-11 items-center rounded-full px-5 text-[10px] font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:h-[50px] lg:px-6 lg:text-[13px]',
         esActiva(categoria)
           ? 'is-active bg-[#12396E] text-white'
-          : 'bg-transparent text-[#12396E] hover:bg-[#F0EDDF]',
+          : 'bg-[#F0EDDF] text-[#12396E] hover:bg-[#E3DDCE]',
       ]"
       @click="emit('seleccionar', categoria)"
     >
