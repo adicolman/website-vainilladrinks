@@ -26,10 +26,10 @@ const etiqueta = computed(
       :src="trago.foto"
       :alt="trago.nombre"
       :class="esPortada ? 'aspect-[310/282]' : 'aspect-[173/142] lg:aspect-[416/360]'"
-      class="w-full object-cover"
+      class="card-media w-full object-cover"
       loading="lazy"
     />
-    <div class="flex flex-1 flex-col p-2.5 lg:p-5">
+    <div class="card-body flex flex-1 flex-col p-2.5 lg:p-5">
       <p
         :class="esPortada ? 'text-[8px] lg:text-[9px]' : 'text-[8px] lg:text-[10px]'"
         class="font-extrabold uppercase tracking-wider text-[#12396E]"
@@ -37,12 +37,12 @@ const etiqueta = computed(
         {{ etiqueta }}
       </p>
       <h3
+        class="card-titulo font-extrabold leading-tight text-[#12396E]"
         :class="
           esPortada
             ? 'mt-0.5 text-[14px] lg:mt-1.5 lg:text-[23px]'
             : 'mt-0.5 text-[14px] lg:mt-2 lg:text-[27px]'
         "
-        class="font-extrabold leading-tight text-[#12396E]"
       >
         {{ trago.nombre }}
       </h3>
@@ -56,16 +56,16 @@ const etiqueta = computed(
       >
         {{ trago.descripcion }}
       </p>
-      <div class="mt-auto flex items-center justify-between gap-2 pt-2.5 lg:gap-3 lg:pt-5">
+      <div class="card-fila mt-auto flex items-center justify-between gap-2 pt-2.5 lg:gap-3 lg:pt-5">
         <span
+          class="card-precio font-extrabold text-[#12396E]"
           :class="esPortada ? 'text-[13px] lg:text-[18px]' : 'text-[13px] lg:text-[20px]'"
-          class="font-extrabold text-[#12396E]"
         >
           {{ trago.precio }}
         </span>
         <button
           type="button"
-          class="rounded-full bg-[#FFF9EE] px-3 py-2 text-[9px] font-bold text-[#12396E] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:px-5 lg:py-2.5 lg:text-[12px]"
+          class="card-btn rounded-full bg-[#FFF9EE] px-3 py-2 text-[9px] font-bold text-[#12396E] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:px-5 lg:py-2.5 lg:text-[12px]"
           @click="emit('select', trago)"
         >
           Ver trago ↗
@@ -74,3 +74,37 @@ const etiqueta = computed(
     </div>
   </article>
 </template>
+
+<style scoped>
+/* Pantallas bajas (portátiles 1366×768 → ~670 px de alto útil): las cards de
+   524 px ocupaban casi todo el alto de la pantalla y apenas cabía una fila.
+   En escritorio con pantalla corta se achica la foto y los textos para que
+   entre más contenido; en monitores altos no cambia nada. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .card-media {
+    aspect-ratio: 416 / 280;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .card-titulo {
+    font-size: 23px;
+    margin-top: 6px;
+  }
+
+  .card-fila {
+    padding-top: 12px;
+  }
+
+  .card-precio {
+    font-size: 17px;
+  }
+
+  .card-btn {
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+}
+</style>

@@ -18,7 +18,7 @@
           </p>
 
           <h1
-            class="mt-6 text-[36px] font-black leading-[1.02] text-[#12396E] sm:text-[72px] lg:text-[96px]"
+            class="hero-titulo mt-6 text-[36px] font-black leading-[1.02] text-[#12396E] sm:text-[72px] lg:text-[96px]"
           >
             UN SORBO.<br />OTRA ONDA.
           </h1>
@@ -51,3 +51,15 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+/* Pantallas bajas (portátiles 1366×768 → ~670 px de alto útil): el título de
+   96px ocupaba 196px —37% del hero de 80vh— y se veía desproporcionado.
+   En escritorio con pantalla corta baja al paso intermedio del diseño (72px);
+   en monitores altos se mantiene el título de 96px (frame "Inicio y carta"). */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero-titulo {
+    font-size: 72px;
+  }
+}
+</style>

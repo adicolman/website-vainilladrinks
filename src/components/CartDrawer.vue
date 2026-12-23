@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
 
       <!-- Encabezado -->
       <div
-        class="relative px-5 pt-9 lg:border-b lg:border-[#E3DDCE] lg:px-8 lg:pb-5 lg:pt-[38px]"
+        class="cart-head relative px-5 pt-9 lg:border-b lg:border-[#E3DDCE] lg:px-8 lg:pb-5 lg:pt-[38px]"
       >
         <h2 class="text-[24px] font-extrabold leading-tight text-[#12396E] lg:text-[30px]">
           Tu pedido
@@ -118,13 +118,13 @@ onBeforeUnmount(() => {
         <li
           v-for="item in items"
           :key="item.id"
-          class="flex items-start gap-[14px] border-b border-[#E3DDCE] pb-[7px] pt-5 last-of-type:border-b-0 lg:items-center lg:gap-5 lg:pb-5 lg:pt-[34px]"
+          class="cart-fila flex items-start gap-[14px] border-b border-[#E3DDCE] pb-[7px] pt-5 last-of-type:border-b-0 lg:items-center lg:gap-5 lg:pb-5 lg:pt-[34px]"
         >
           <img
             v-if="item.foto"
             :src="item.foto"
             :alt="item.nombre"
-            class="h-[74px] w-[74px] shrink-0 rounded-[16px] object-cover lg:h-[118px] lg:w-[118px] lg:rounded-[20px]"
+            class="cart-foto h-[74px] w-[74px] shrink-0 rounded-[16px] object-cover lg:h-[118px] lg:w-[118px] lg:rounded-[20px]"
           />
           <div class="flex-1">
             <p class="mt-[2px] text-[15px] font-extrabold leading-tight text-[#12396E] lg:mt-0 lg:text-[19px]">
@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
       </ul>
 
       <!-- CTA + aviso inferior -->
-      <div class="px-5 pb-7 lg:px-8 lg:pb-[68px]">
+      <div class="cart-pie px-5 pb-7 lg:border-t lg:border-[#E3DDCE] lg:px-8 lg:pb-[68px] lg:pt-4">
         <a
           data-test="cta-whatsapp"
           :href="url ?? undefined"
@@ -188,3 +188,34 @@ onBeforeUnmount(() => {
     </aside>
   </div>
 </template>
+
+<style scoped>
+/* Pantallas bajas (portátiles 1366×768 → ~670 px de alto útil con las barras
+   del navegador): el drawer de escritorio ancla top:104px → bottom:0 y el
+   encabezado fijo + el pie generoso dejaban a la lista con menos de 1,5 filas,
+   rebanadas justo contra el CTA (se veía como si el botón encimara el ítem).
+   En escritorio con pantalla corta se compacta el panel para que entren
+   ~2,5 filas completas; en monitores altos no cambia nada (frame SzYS0). */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cart-head {
+    padding-top: 26px;
+    padding-bottom: 14px;
+  }
+
+  .cart-fila {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .cart-foto {
+    height: 84px;
+    width: 84px;
+    border-radius: 16px;
+  }
+
+  .cart-pie {
+    padding-top: 14px;
+    padding-bottom: 26px;
+  }
+}
+</style>

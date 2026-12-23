@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       :aria-label="ui.detalle.nombre"
-      class="relative flex max-h-[88vh] w-full flex-col overflow-y-auto rounded-t-[28px] bg-[#FFF9EE] shadow-2xl lg:h-[660px] lg:max-h-none lg:w-[840px] lg:flex-row lg:overflow-hidden lg:rounded-[28px]"
+      class="relative flex max-h-[88vh] w-full flex-col overflow-y-auto rounded-t-[28px] bg-[#FFF9EE] shadow-2xl lg:h-[660px] lg:max-h-[calc(100vh-48px)] lg:w-[840px] lg:flex-row lg:overflow-y-auto lg:rounded-[28px]"
     >
       <!-- Mangito (solo móvil) -->
       <span
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
         class="mx-5 mt-[61px] block h-[200px] rounded-[20px] object-cover lg:mx-0 lg:mt-0 lg:h-full lg:w-[350px] lg:rounded-none"
       />
 
-      <div class="flex-1 px-5 pb-8 lg:px-[46px] lg:pb-0 lg:pt-[94px]">
+      <div class="dlg-cuerpo flex-1 px-5 pb-8 lg:px-[46px] lg:pb-0 lg:pt-[94px]">
         <p
           class="mt-[18px] text-[9px] font-bold uppercase tracking-wide text-[#12396E] lg:mt-0 lg:text-[11px]"
         >
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
           <p class="hidden text-[11px] text-[#546B85] lg:mt-1.5 lg:block">Precio ilustrativo</p>
         </div>
 
-        <p class="mt-5 text-[11px] font-bold text-[#12396E] lg:mt-[59px] lg:text-[13px]">
+        <p class="dlg-cantidad mt-5 text-[11px] font-bold text-[#12396E] lg:mt-[59px] lg:text-[13px]">
           Cantidad
         </p>
 
@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           data-test="agregar"
-          class="mt-6 flex h-[52px] w-full items-center justify-center rounded-full bg-[#12396E] text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:mt-16 lg:h-[56px] lg:w-[257px] lg:text-[14px]"
+          class="dlg-btn mt-6 flex h-[52px] w-full items-center justify-center rounded-full bg-[#12396E] text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:mt-16 lg:h-[56px] lg:w-[257px] lg:text-[14px]"
           @click="agregar"
         >
           Agregar al pedido
@@ -135,3 +135,27 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Pantallas bajas (portátiles 1366×768 → ~670 px de alto útil): el panel de
+   altura fija 660px tocaba los bordes de la pantalla y los huecos internos
+   (pt-94, mt-59, mt-16) quedaban desproporcionados. Se limita la altura al
+   viewport (siempre con margen) y se compacta el interior solo en pantallas
+   cortas; en monitores altos no cambia nada (frame "Carta · Detalle abierto"). */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .dlg-cuerpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+  }
+
+  .dlg-cantidad {
+    margin-top: 36px;
+  }
+
+  .dlg-btn {
+    margin-top: 44px;
+  }
+}
+</style>
