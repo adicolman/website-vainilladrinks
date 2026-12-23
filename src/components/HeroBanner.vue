@@ -1,5 +1,5 @@
 <template>
-  <section id="inicio" class="relative overflow-hidden bg-[#FFF9EE]">
+  <section id="inicio" class="relative min-h-[80vh] overflow-hidden bg-[#FFF9EE]">
     <!-- Foto: mitad derecha en escritorio -->
     <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
       <img src="/fotos/hero.jpg" alt="" class="h-full w-full object-cover" />
@@ -11,7 +11,7 @@
     ></div>
 
     <div class="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-      <div class="pt-9 lg:flex lg:h-[650px] lg:items-center lg:py-0">
+      <div class="pt-9 lg:flex lg:h-[80vh] lg:items-center lg:py-0">
         <div>
           <p class="text-[9px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[12px]">
             HECHOS PARA DISFRUTAR. HECHOS PARA VOS.
@@ -37,35 +37,17 @@
           >
             Explorar la carta <span class="ml-2">↓</span>
           </a>
-
-          <p class="mt-8 hidden text-[11px] font-bold text-[#12396E] lg:block">
-            Fruta de verdad&nbsp; / &nbsp;Mezclas con personalidad
-          </p>
-
-          <!-- Insignia escritorio: flotante sobre la foto (frame MtgAv) -->
-          <div
-            class="mt-8 hidden h-[132px] w-[180px] items-center justify-center rounded-[50%] bg-[#12396E] text-center text-[20px] font-extrabold leading-tight text-white lg:absolute lg:left-[81.25%] lg:top-[66.8%] lg:mt-0 lg:flex"
-            aria-hidden="true"
-          >
-            <span>100%<br />BUENA ONDA</span>
-          </div>
         </div>
       </div>
     </div>
 
-    <!-- Foto móvil: bloque redondeado con la insignia encima (frame qh0Of) -->
+    <!-- Foto móvil: bloque redondeado (frame qh0Of) -->
     <div class="relative mx-5 mt-5 pb-14 lg:hidden">
       <img
         src="/fotos/hero.jpg"
         alt=""
         class="h-[260px] w-full rounded-[20px] object-cover"
       />
-      <div
-        class="absolute bottom-3 right-2.5 flex h-[78px] w-[104px] items-center justify-center rounded-[50%] bg-[#12396E] text-center text-[12px] font-extrabold leading-tight text-white"
-        aria-hidden="true"
-      >
-        <span>100%<br />BUENA ONDA</span>
-      </div>
     </div>
   </section>
 </template>

@@ -17,7 +17,10 @@ describe('HomePage', () => {
     expect(w.text()).toContain('Tragos que sorprenden, sabores que se quedan.')
     expect(w.text()).toContain('Elegí el tuyo y poné el resto del mundo en pausa.')
     expect(w.text()).toContain('Explorar la carta')
-    expect(w.text()).toContain('100%')
+    // Sin "Fruta de verdad / Mezclas con personalidad" ni el círculo "100% BUENA ONDA"
+    // (decisión del usuario: se sacaron de la home).
+    expect(w.text()).not.toContain('Fruta de verdad')
+    expect(w.text()).not.toContain('100%')
 
     // sección carta
     expect(w.text()).toContain('LA CARTA')
@@ -35,7 +38,7 @@ describe('HomePage', () => {
     expect(w.text()).toContain('NOS VEMOS EN')
     expect(w.text()).toContain('EL PRÓXIMO SORBO.')
     expect(w.text()).toContain('© Vainilla Drinks · Hecho con buena onda.')
-    expect(w.text()).toContain('Carta ilustrativa · Sabores y precios de referencia.')
+    expect(w.text()).toContain('Carta · Sabores y precios.')
 
     // solo los primeros 6 tragos (los otros dos son de la página 2 de /tragos)
     expect(w.findAllComponents(DrinkCard)).toHaveLength(6)

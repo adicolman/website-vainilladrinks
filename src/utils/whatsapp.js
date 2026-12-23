@@ -8,12 +8,12 @@ import { MARCA } from '../config.js'
  * @returns {string}
  */
 export function armarMensaje(items) {
-  const base = `Hola ${MARCA}, quiero consultar:`
+  const base = `¡Hola, ${MARCA}! 🍹 Quisiera consultar por los siguientes tragos:`
   if (!Array.isArray(items) || items.length === 0) return base
   const lineas = items
     .filter((i) => i && i.nombre)
-    .map((i) => `- ${i.cantidad}x ${i.nombre}`)
-  return [base, ...lineas].join('\n')
+    .map((i) => `• ${i.cantidad}x ${i.nombre}`)
+  return [base, '', ...lineas].join('\n')
 }
 
 /**

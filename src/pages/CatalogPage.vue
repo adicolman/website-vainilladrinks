@@ -59,21 +59,22 @@ function cambiarPagina(p) {
 </script>
 
 <template>
-  <section class="bg-[#FFF9EE]">
+  <section class="bg-white">
     <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-16 lg:py-12">
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[11px]">
-            LA CARTA
-          </p>
-          <h1 class="mt-5 text-[27px] font-extrabold leading-tight text-[#12396E] lg:text-[54px]">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[11px]">
+          LA CARTA
+        </p>
+        <!-- Móvil: título y párrafo apilados. Escritorio: párrafo a la altura del título. -->
+        <div class="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <h1 class="text-[27px] font-extrabold leading-tight text-[#12396E] lg:text-[54px]">
             ¿Cuál es tu mood hoy?
           </h1>
+          <p class="max-w-[340px] text-[11px] leading-relaxed text-[#12396E] lg:text-[15px] lg:text-right">
+            Frutales, cremosos, clásicos o sin alcohol.<br />
+            Hay un Vainilla para cada plan.
+          </p>
         </div>
-        <p class="max-w-[340px] text-[11px] leading-relaxed text-[#12396E] lg:pt-4 lg:text-[15px] lg:text-right">
-          Frutales, cremosos, clásicos o sin alcohol.<br />
-          Hay un Vainilla para cada plan.
-        </p>
       </div>
 
       <div class="mt-10">

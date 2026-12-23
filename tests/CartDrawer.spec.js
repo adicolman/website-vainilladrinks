@@ -1,10 +1,17 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import CartDrawer from '../src/components/CartDrawer.vue'
 import { ui } from '../src/stores/ui'
 import { useCarrito } from '../src/stores/cart'
 import { router } from '../src/router'
+
+// Con número vacío, el CTA debe quedar deshabilitado (regla de seguridad
+// independiente del número real que haya en src/config.js).
+vi.mock('../src/config', () => ({
+  WHATSAPP_NUMBER: '',
+  MARCA: 'Vainilla Drinks',
+}))
 
 describe('CartDrawer', () => {
   beforeEach(() => {
@@ -22,7 +29,7 @@ describe('CartDrawer', () => {
 
     expect(w.text()).toContain('Vainilla Berry')
     expect(w.text()).toContain('$6.500 · ilustrativo')
-    expect(w.text()).toContain('Es una consulta, no una compra.')
+    expect(w.text()).toContain('No es una compra confirmada.')
     expect(w.text()).toContain('Consultar por WhatsApp')
 
     const cta = w.get('[data-test="cta-whatsapp"]')
@@ -47,16 +54,17 @@ describe('CartDrawer', () => {
     expect(w.text()).toContain('2 tragos seleccionados')
   })
 
-  it('muestra los avisos verbatim de escritorio y móvil (discrepancia #3)', async () => {
+  it('muestra los avisos de escritorio y móvil (discrepancia #3)', async () => {
     const c = useCarrito()
     c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 1)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()
 
-    expect(w.text()).toContain('Podés revisar las cantidades antes de consultar.')
-    expect(w.text()).toContain('Es una consulta, no una compra.')
-    expect(w.text()).toContain('Revisá las cantidades antes de consultar.')
+    expect(w.text()).toContain(
+      'Revisá los tragos y las cantidades que elegiste. Cuando esté todo listo, envianos'
+    )
+    expect(w.text()).toContain('No es una compra confirmada.')
   })
 
   it('el stepper de un ítem ajusta su cantidad en el store', async () => {

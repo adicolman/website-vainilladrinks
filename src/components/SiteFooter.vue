@@ -1,3 +1,14 @@
+<script setup>
+import { WHATSAPP_NUMBER, MARCA } from '../config'
+import { armarUrlWhatsApp } from '../utils/whatsapp'
+
+// Mensaje de contacto genérico (no el del carrito).
+const urlEsc = armarUrlWhatsApp(
+  WHATSAPP_NUMBER,
+  `¡Hola, ${MARCA}! 🍹 Quisiera hacer una consulta.`
+)
+</script>
+
 <template>
   <footer class="bg-[#FFF9EE] text-[#12396E]">
     <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-12 sm:px-8 lg:px-16">
@@ -30,8 +41,26 @@
           <div>
             <h2 class="text-[10px] font-bold uppercase tracking-wider">SEGUÍ LA BUENA ONDA</h2>
             <ul class="mt-4 space-y-3 text-[12px]">
-              <li><a href="#" class="transition hover:opacity-70">Instagram ↗</a></li>
-              <li><a href="#" class="transition hover:opacity-70">Escribinos ↗</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/vainilladrinks/"
+                  target="_blank"
+                  rel="noopener"
+                  class="transition hover:opacity-70"
+                >
+                  Instagram ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  :href="urlEsc"
+                  target="_blank"
+                  rel="noopener"
+                  class="transition hover:opacity-70"
+                >
+                  Escribinos ↗
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -41,7 +70,7 @@
 
       <div class="flex flex-col gap-2 text-[9px] sm:flex-row sm:items-center sm:justify-between">
         <p>© Vainilla Drinks · Hecho con buena onda.</p>
-        <p>Carta ilustrativa · Sabores y precios de referencia.</p>
+        <p>Carta · Sabores y precios.</p>
       </div>
     </div>
   </footer>

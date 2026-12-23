@@ -152,11 +152,12 @@ onBeforeUnmount(() => {
         </li>
 
         <!-- Aviso superior: después de los ítems (discrepancia #3) -->
-        <p class="mt-4 text-[11px] text-[#546B85] lg:hidden">
-          Es una consulta, no una compra.
+        <p class="mt-4 text-[11px] leading-relaxed text-[#546B85] lg:hidden">
+          No es una compra confirmada. Te respondemos por WhatsApp para coordinar tu pedido.
         </p>
-        <p class="hidden text-[12px] text-[#546B85] lg:mt-7 lg:block">
-          Podés revisar las cantidades antes de consultar.
+        <p class="hidden text-[12px] leading-relaxed text-[#546B85] lg:mt-7 lg:block">
+          Revisá los tragos y las cantidades que elegiste. Cuando esté todo listo, envianos
+          tu consulta por WhatsApp y coordinamos los detalles.
         </p>
       </ul>
 
@@ -176,11 +177,12 @@ onBeforeUnmount(() => {
           Consultar por WhatsApp
         </a>
 
-        <p class="mt-4 text-center text-[11px] text-[#546B85] lg:hidden">
-          Revisá las cantidades antes de consultar.
+        <p class="mt-4 text-center text-[11px] leading-relaxed text-[#546B85] lg:hidden">
+          Revisá los tragos y las cantidades que elegiste. Cuando esté todo listo, envianos
+          tu consulta por WhatsApp y coordinamos los detalles.
         </p>
-        <p class="hidden text-[12px] text-[#546B85] lg:mt-3 lg:block">
-          Es una consulta, no una compra.
+        <p class="hidden text-[12px] leading-relaxed text-[#546B85] lg:mt-3 lg:block">
+          No es una compra confirmada. Te respondemos por WhatsApp para coordinar tu pedido.
         </p>
       </div>
     </aside>

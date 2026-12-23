@@ -8,7 +8,7 @@ describe('SiteHeader', () => {
     const w = mount(SiteHeader, { global: { plugins: [router] } })
     expect(w.text()).toContain('Inicio')
     expect(w.text()).toContain('Nuestra carta')
-    expect(w.text()).toContain('El universo Vainilla')
+    expect(w.text()).not.toContain('El universo Vainilla')
     expect(w.text()).toContain('Encontrá tu favorito')
     expect(w.get('a[href="/tragos"]').exists()).toBe(true)
     expect(w.get('a[href="/"]').exists()).toBe(true)

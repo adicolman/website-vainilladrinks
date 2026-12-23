@@ -8,11 +8,15 @@ describe('whatsapp', () => {
         { id: 'vainilla-berry', nombre: 'Vainilla Berry', cantidad: 2 },
         { id: 'mango-sunset', nombre: 'Mango Sunset', cantidad: 1 },
       ])
-    ).toBe('Hola Vainilla Drinks, quiero consultar:\n- 2x Vainilla Berry\n- 1x Mango Sunset')
+    ).toBe(
+      '¡Hola, Vainilla Drinks! 🍹 Quisiera consultar por los siguientes tragos:\n\n• 2x Vainilla Berry\n• 1x Mango Sunset'
+    )
   })
 
   it('carrito vacío → mensaje solo con saludo', () => {
-    expect(armarMensaje([])).toBe('Hola Vainilla Drinks, quiero consultar:')
+    expect(armarMensaje([])).toBe(
+      '¡Hola, Vainilla Drinks! 🍹 Quisiera consultar por los siguientes tragos:'
+    )
   })
 
   it('sin número devuelve null', () => {
@@ -21,7 +25,7 @@ describe('whatsapp', () => {
   })
 
   it('con número arma wa.me con el mensaje codificado', () => {
-    const msg = 'Hola Vainilla Drinks, quiero consultar:\n- 1x Mojito de la casa'
+    const msg = '¡Hola, Vainilla Drinks! 🍹 Quisiera consultar por los siguientes tragos:\n\n• 1x Mojito de la casa'
     expect(armarUrlWhatsApp('5491100000000', msg)).toBe(
       'https://wa.me/5491100000000?text=' + encodeURIComponent(msg)
     )

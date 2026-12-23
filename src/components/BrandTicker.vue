@@ -10,12 +10,12 @@ const bloque = [...frases, ...frases]
 </script>
 
 <template>
-  <div class="overflow-hidden bg-[#12396E] py-4" role="region" aria-label="Vainilla Drinks">
-    <div class="flex w-max animate-[vainilla-ticker_32s_linear_infinite] gap-8 motion-reduce:animate-none">
+  <div class="overflow-hidden bg-[#12396E] py-5" role="region" aria-label="Vainilla Drinks">
+    <div class="flex w-max animate-[vainilla-ticker_56s_linear_infinite] gap-20 motion-reduce:animate-none">
       <span
         v-for="(f, i) in bloque"
         :key="i"
-        class="flex shrink-0 items-center gap-8 text-[12px] font-bold uppercase tracking-wide text-white"
+        class="flex shrink-0 items-center gap-20 text-[13px] font-bold uppercase tracking-wide text-white"
       >
         {{ f }}
         <span class="text-[19px] font-bold text-[#FFF9EE]" aria-hidden="true">✦</span>

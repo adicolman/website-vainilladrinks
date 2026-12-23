@@ -1,9 +1,11 @@
 <script setup>
 import { ref, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 import { useCarrito } from '../stores/cart'
 
 defineEmits(['abrir-carrito'])
 const carrito = useCarrito()
+const route = useRoute()
 
 // Menú hamburguesa (frame qh0Of): los mismos 3 links de la nav desktop.
 const menuAbierto = ref(false)
@@ -18,6 +20,13 @@ function cerrarMenu() {
 
 function alPulsarTecla(e) {
   if (e.key === 'Escape') cerrarMenu()
+}
+
+// Distintivo de página activa: subrayado rosa marcado + bold. Hover: subrayado
+// fino que crece de forma animada. El color sale del logo (medido del PNG).
+function claseLink(destino, enMenu = false) {
+  const activo = route.path === destino
+  return ['nav-link', activo ? 'nav-link-active' : '', enMenu ? 'nav-link-menu' : '']
 }
 
 window.addEventListener('keydown', alPulsarTecla)
@@ -39,28 +48,31 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
         class="hidden flex-1 items-center gap-9 md:flex"
         aria-label="Navegación principal"
       >
-        <router-link
-          to="/"
-          class="text-[13px] font-bold text-[#12396E] transition hover:opacity-70"
-          active-class="font-bold"
-        >
+        <router-link to="/" :class="claseLink('/')" class="text-[13px] text-[#12396E]">
           Inicio
         </router-link>
-        <router-link
-          to="/tragos"
-          class="text-[13px] font-medium text-[#12396E] transition hover:opacity-70"
-        >
+        <router-link to="/tragos" :class="claseLink('/tragos')" class="text-[13px] text-[#12396E]">
           Nuestra carta
-        </router-link>
-        <router-link
-          :to="{ path: '/', hash: '#universo' }"
-          class="text-[13px] font-medium text-[#12396E] transition hover:opacity-70"
-        >
-          El universo Vainilla
         </router-link>
       </nav>
 
       <div class="ml-auto flex items-center gap-3">
+        <router-link
+          to="/tragos"
+          class="hidden rounded-full bg-[#12396E] px-6 py-3.5 text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:inline-block"
+        >
+          Encontrá tu favorito ↗
+        </router-link>
+
+        <!-- CTA móvil del frame qh0Of -->
+        <router-link
+          to="/tragos"
+          class="rounded-full bg-[#12396E] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:hidden"
+        >
+          Ver carta
+        </router-link>
+
+        <!-- Carrito: a la derecha del botón -->
         <button
           type="button"
           data-test="cart-button"
@@ -78,21 +90,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
             {{ carrito.cantidadTotal }}
           </span>
         </button>
-
-        <router-link
-          to="/tragos"
-          class="hidden rounded-full bg-[#12396E] px-6 py-3.5 text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:inline-block"
-        >
-          Encontrá tu favorito ↗
-        </router-link>
-
-        <!-- CTA móvil del frame qh0Of -->
-        <router-link
-          to="/tragos"
-          class="rounded-full bg-[#12396E] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:hidden"
-        >
-          Ver carta
-        </router-link>
 
         <!-- Hamburguesa (solo móvil): abre los 3 links de la nav -->
         <button
@@ -117,25 +114,60 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
     >
       <router-link
         to="/"
-        class="block py-2.5 text-[15px] font-bold text-[#12396E] transition hover:opacity-70"
+        :class="claseLink('/')"
+        class="block py-2.5 text-[15px] text-[#12396E]"
         @click="cerrarMenu"
       >
         Inicio
       </router-link>
       <router-link
         to="/tragos"
-        class="block py-2.5 text-[15px] font-medium text-[#12396E] transition hover:opacity-70"
+        :class="claseLink('/tragos')"
+        class="block py-2.5 text-[15px] text-[#12396E]"
         @click="cerrarMenu"
       >
         Nuestra carta
       </router-link>
-      <router-link
-        :to="{ path: '/', hash: '#universo' }"
-        class="block py-2.5 text-[15px] font-medium text-[#12396E] transition hover:opacity-70"
-        @click="cerrarMenu"
-      >
-        El universo Vainilla
-      </router-link>
     </nav>
   </header>
 </template>
+
+<style scoped>
+/* Links de nav: hover con subrayado que crece de forma animada y
+   distintivo de página activa. El rosa (#FD87B9) está medido del logo. */
+.nav-link {
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background-color: #fd87b9;
+  transition:
+    width 0.35s ease,
+    height 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link-active {
+  font-weight: 700;
+}
+
+.nav-link-active::after {
+  width: 100%;
+  height: 3px;
+}
+
+/* En el menú móvil el link es bloque con padding: el subrayado va bajo el texto */
+.nav-link-menu::after {
+  bottom: 8px;
+}
+</style>

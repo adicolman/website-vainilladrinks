@@ -5,7 +5,12 @@ import Pagination from '../src/components/Pagination.vue'
 describe('Pagination', () => {
   it('muestra las páginas disponibles', () => {
     const w = mount(Pagination, { props: { pagina: 1, totalPaginas: 2 } })
-    expect(w.findAll('button').map((b) => b.text())).toEqual(['←', '1', '2', 'Siguiente →'])
+    expect(w.findAll('button').map((b) => b.text())).toEqual([
+      '← Anterior',
+      '1',
+      '2',
+      'Siguiente →',
+    ])
   })
 
   it('emite la página elegida', async () => {

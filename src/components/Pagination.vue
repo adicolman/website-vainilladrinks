@@ -12,11 +12,11 @@ const emit = defineEmits(['cambiar'])
       type="button"
       data-test="prev"
       :disabled="pagina <= 1"
-      class="h-11 rounded-full px-3 text-[16px] font-bold text-[#12396E] transition hover:bg-[#F0EDDF] disabled:cursor-not-allowed disabled:opacity-35"
+      class="h-11 rounded-full px-4 text-[13px] font-bold text-[#12396E] transition hover:bg-[#F0EDDF] disabled:cursor-not-allowed disabled:opacity-35"
       aria-label="Página anterior"
       @click="emit('cambiar', pagina - 1)"
     >
-      ←
+      ← Anterior
     </button>
 
     <button
