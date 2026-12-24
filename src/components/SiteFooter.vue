@@ -14,7 +14,7 @@ const urlEsc = armarUrlWhatsApp(
     <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-12 sm:px-8 lg:px-16">
       <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
         <img
-          src="/vainilladrinks-logo.png"
+          src="/fotos/logo-navidad.png"
           alt="Vainilla Drinks"
           class="h-[120px] w-auto shrink-0 self-start"
         />
@@ -28,12 +28,12 @@ const urlEsc = armarUrlWhatsApp(
             <h2 class="text-[10px] font-bold uppercase tracking-wider">EXPLORÁ</h2>
             <ul class="mt-4 space-y-3 text-[12px]">
               <li>
-                <router-link to="/tragos" class="transition hover:opacity-70">Nuestra carta</router-link>
-              </li>
-              <li>
-                <router-link :to="{ path: '/', hash: '#universo' }" class="transition hover:opacity-70">
+                <router-link to="/" class="transition hover:opacity-70">
                   El universo Vainilla
                 </router-link>
+              </li>
+              <li>
+                <router-link to="/tragos" class="transition hover:opacity-70">Nuestra carta</router-link>
               </li>
             </ul>
           </div>

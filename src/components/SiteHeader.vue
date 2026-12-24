@@ -38,7 +38,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
     <div class="mx-auto flex h-[104px] max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:px-16">
       <router-link to="/" class="shrink-0" aria-label="Vainilla Drinks — inicio">
         <img
-          src="/vainilladrinks-logo.png"
+          src="/fotos/logo-navidad.png"
           alt="Vainilla Drinks"
           class="h-[72px] w-auto lg:h-[88px]"
         />

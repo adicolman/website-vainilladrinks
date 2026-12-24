@@ -22,13 +22,13 @@ describe('CartDrawer', () => {
 
   it('renderiza ítems, permite quitar y gatea el CTA (Review Focus #3)', async () => {
     const c = useCarrito()
-    c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 2)
+    c.agregar({ id: 'baileys-helado', nombre: 'Baileys Helado' }, 2)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()
 
-    expect(w.text()).toContain('Vainilla Berry')
-    expect(w.text()).toContain('$6.500 · ilustrativo')
+    expect(w.text()).toContain('Baileys Helado')
+    expect(w.text()).toContain('$8.500 · ilustrativo')
     expect(w.text()).toContain('No es una compra confirmada.')
     expect(w.text()).toContain('Consultar por WhatsApp')
 
@@ -42,8 +42,8 @@ describe('CartDrawer', () => {
 
   it('muestra el encabezado verbatim del frame SzYS0', async () => {
     const c = useCarrito()
-    c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 1)
-    c.agregar({ id: 'mango-sunset', nombre: 'Mango Sunset' }, 2)
+    c.agregar({ id: 'baileys-helado', nombre: 'Baileys Helado' }, 1)
+    c.agregar({ id: 'daikiri-frutal', nombre: 'Daikiri frutal' }, 2)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()
@@ -56,7 +56,7 @@ describe('CartDrawer', () => {
 
   it('muestra los avisos de escritorio y móvil (discrepancia #3)', async () => {
     const c = useCarrito()
-    c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 1)
+    c.agregar({ id: 'baileys-helado', nombre: 'Baileys Helado' }, 1)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()
@@ -69,7 +69,7 @@ describe('CartDrawer', () => {
 
   it('el stepper de un ítem ajusta su cantidad en el store', async () => {
     const c = useCarrito()
-    c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 1)
+    c.agregar({ id: 'baileys-helado', nombre: 'Baileys Helado' }, 1)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()
@@ -88,7 +88,7 @@ describe('CartDrawer', () => {
 
   it('cierra con × y con clic en el fondo', async () => {
     const c = useCarrito()
-    c.agregar({ id: 'vainilla-berry', nombre: 'Vainilla Berry' }, 1)
+    c.agregar({ id: 'baileys-helado', nombre: 'Baileys Helado' }, 1)
     ui.drawerAbierto = true
     const w = mount(CartDrawer, { global: { plugins: [router] } })
     await nextTick()

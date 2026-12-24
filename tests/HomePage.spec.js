@@ -12,10 +12,12 @@ describe('HomePage', () => {
 
     // hero
     expect(w.text()).toContain('HECHOS PARA DISFRUTAR. HECHOS PARA VOS.')
-    expect(w.text()).toContain('UN SORBO.')
-    expect(w.text()).toContain('OTRA ONDA.')
-    expect(w.text()).toContain('Tragos que sorprenden, sabores que se quedan.')
-    expect(w.text()).toContain('Elegí el tuyo y poné el resto del mundo en pausa.')
+    expect(w.text()).toContain('UN BRINDIS.')
+    expect(w.text()).toContain('MIL MOMENTOS.')
+    expect(w.text()).toContain(
+      'Tragos que sorprenden, sabores que se quedan y momentos que merecen un brindis.'
+    )
+    expect(w.text()).toContain('Estas fiestas, disfrutá a tu manera.')
     expect(w.text()).toContain('Explorar la carta')
     // Sin "Fruta de verdad / Mezclas con personalidad" ni el círculo "100% BUENA ONDA"
     // (decisión del usuario: se sacaron de la home).
@@ -29,10 +31,12 @@ describe('HomePage', () => {
     expect(w.text()).toContain('Hay un Vainilla para cada plan.')
 
     // promo
-    expect(w.text()).toContain('EL UNIVERSO VAINILLA')
-    expect(w.text()).toContain('ACÁ EL PLAN')
-    expect(w.text()).toContain('ES DISFRUTAR.')
-    expect(w.text()).toContain('Descubrí tu próximo favorito')
+    expect(w.text()).toContain('UNA NUEVA TENTACIÓN EN VAINILLA')
+    expect(w.text()).toContain('ALGO NUEVO')
+    expect(w.text()).toContain('LLEGÓ PARA QUEDARSE.')
+    expect(w.text()).toContain('Nuevos sabores, nuevas mezclas y una excusa más para disfrutar.')
+    expect(w.text()).toContain('Porque siempre hay lugar para descubrir algo rico.')
+    expect(w.text()).toContain('Conocé la novedad')
 
     // footer
     expect(w.text()).toContain('NOS VEMOS EN')
@@ -46,10 +50,11 @@ describe('HomePage', () => {
     expect(w.text()).not.toContain('Limonada rosa')
   })
 
-  it('el hero tiene la foto temporal', async () => {
+  it('el hero usa la imagen de navidad para móvil y escritorio', async () => {
     router.push('/')
     await router.isReady()
     const w = mount(App, { global: { plugins: [router] } })
-    expect(w.get('img[alt="Vainilla Berry"]').exists()).toBe(true)
+    expect(w.get('#inicio img').attributes('src')).toBe('/fotos/hero-navidad-movil.webp')
+    expect(w.get('#inicio source').attributes('srcset')).toBe('/fotos/hero-navidad.webp')
   })
 })

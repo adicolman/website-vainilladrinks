@@ -5,6 +5,8 @@
  * - 'Todos' (o categoría vacía/ausente) devuelve la lista completa.
  * - La comparación ignora mayúsculas, acentos y espacios: la URL usa slugs
  *   ('clasicos', 'sin-alcohol') mientras los datos guardan 'Clásicos'.
+ * - `categoria` puede ser un texto o un array: el trago coincide si
+ *   cualquiera de sus categorías coincide con la buscada.
  * - Una categoría que no coincide con ninguna devuelve una lista vacía.
  *
  * @param {Array} lista catálogo completo
@@ -15,7 +17,10 @@ export function filtrarPorCategoria(lista, categoria) {
   if (!categoria) return lista
   const buscado = normalizar(categoria)
   if (buscado === 'todos') return lista
-  return lista.filter((t) => normalizar(t.categoria) === buscado)
+  return lista.filter((t) => {
+    const categoriasTrago = Array.isArray(t.categoria) ? t.categoria : [t.categoria]
+    return categoriasTrago.some((c) => normalizar(c) === buscado)
+  })
 }
 
 /** Minúsculas sin acentos y con guiones unificados: 'Sin alcohol' y 'sin-alcohol' → 'sin alcohol'. */

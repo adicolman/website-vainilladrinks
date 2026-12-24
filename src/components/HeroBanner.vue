@@ -1,16 +1,18 @@
 <template>
   <section id="inicio" class="relative min-h-[80vh] overflow-hidden bg-[#FFF9EE]">
-    <!-- Foto: mitad derecha en escritorio -->
-    <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
-      <img src="/fotos/hero.jpg" alt="" class="h-full w-full object-cover" />
-    </div>
-    <!-- Fusión crema → foto -->
-    <div
-      class="pointer-events-none absolute inset-y-0 left-[41.7%] hidden w-[18.1%] bg-gradient-to-r from-[#FFF9EE] to-transparent lg:block"
-      aria-hidden="true"
-    ></div>
+    <!-- Foto de fondo a pantalla completa (otra imagen en móvil) -->
+    <picture>
+      <source media="(min-width: 1024px)" srcset="/fotos/hero-navidad.webp" />
+      <img
+        src="/fotos/hero-navidad-movil.webp"
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+    </picture>
 
-    <div class="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+    <div
+      class="relative z-10 mx-auto max-w-[1440px] pl-4 pr-5 sm:pl-6 sm:pr-8 lg:pl-4 lg:pr-16"
+    >
       <div class="pt-9 lg:flex lg:h-[80vh] lg:items-center lg:py-0">
         <div>
           <p class="text-[9px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[12px]">
@@ -18,17 +20,16 @@
           </p>
 
           <h1
-            class="hero-titulo mt-6 text-[36px] font-black leading-[1.02] text-[#12396E] sm:text-[72px] lg:text-[96px]"
+            class="hero-titulo mt-6 text-[32px] font-black leading-[1.02] text-[#12396E] sm:text-[60px] lg:text-[80px]"
           >
-            UN SORBO.<br />OTRA ONDA.
+            UN BRINDIS.<br />MIL MOMENTOS.
           </h1>
 
           <p
             class="mt-4 max-w-[520px] text-[14px] leading-relaxed text-[#12396E] lg:mt-10 lg:text-[16px]"
           >
-            Tragos que sorprenden, sabores que se quedan.<span class="hidden lg:inline"
-              ><br />Elegí el tuyo y poné el resto del mundo en pausa.</span
-            >
+            Tragos que sorprenden, sabores que se quedan y momentos que merecen un brindis.
+            Estas fiestas, disfrutá a tu manera.
           </p>
 
           <a
@@ -40,26 +41,17 @@
         </div>
       </div>
     </div>
-
-    <!-- Foto móvil: bloque redondeado (frame qh0Of) -->
-    <div class="relative mx-5 mt-5 pb-14 lg:hidden">
-      <img
-        src="/fotos/hero.jpg"
-        alt=""
-        class="h-[260px] w-full rounded-[20px] object-cover"
-      />
-    </div>
   </section>
 </template>
 
 <style scoped>
 /* Pantallas bajas (portátiles 1366×768 → ~670 px de alto útil): el título de
-   96px ocupaba 196px —37% del hero de 80vh— y se veía desproporcionado.
-   En escritorio con pantalla corta baja al paso intermedio del diseño (72px);
-   en monitores altos se mantiene el título de 96px (frame "Inicio y carta"). */
+   80px ocupa demasiado alto —37% del hero de 80vh— y se ve desproporcionado.
+   En escritorio con pantalla corta baja a 60px; en monitores altos se mantiene
+   el título de 80px. */
 @media (min-width: 1024px) and (max-height: 820px) {
   .hero-titulo {
-    font-size: 72px;
+    font-size: 60px;
   }
 }
 </style>

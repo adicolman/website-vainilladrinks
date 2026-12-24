@@ -8,7 +8,7 @@ describe('smoke', () => {
     router.push('/')
     await router.isReady()
     const wrapper = mount(App, { global: { plugins: [router] } })
-    expect(wrapper.text()).toContain('UN SORBO.')
+    expect(wrapper.text()).toContain('UN BRINDIS.')
     expect(wrapper.text()).toContain('Nuestra carta')
   })
 

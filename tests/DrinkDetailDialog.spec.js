@@ -19,15 +19,15 @@ describe('DrinkDetailDialog', () => {
     ui.detalle = tragos[0]
     await nextTick()
 
-    expect(w.text()).toContain('Vainilla Berry')
-    expect(w.text()).toContain('DE AUTOR')
-    expect(w.text()).toContain('Frutilla · vainilla · frutos rojos')
-    expect(w.text()).toContain('$6.500 · ilustrativo')
+    expect(w.text()).toContain('Baileys Helado')
+    expect(w.text()).toContain('FROZEN')
+    expect(w.text()).toContain('Baileys · helado de chocolate · crema')
+    expect(w.text()).toContain('$8.500 · ilustrativo')
     expect(w.text()).toContain('Cantidad')
     expect(w.text()).toContain('Agregar al pedido')
 
     await w.get('[data-test="agregar"]').trigger('click')
-    expect(useCarrito().items[0]).toMatchObject({ id: 'vainilla-berry', cantidad: 1 })
+    expect(useCarrito().items[0]).toMatchObject({ id: 'baileys-helado', cantidad: 1 })
     expect(ui.detalle).toBeNull()
     expect(ui.drawerAbierto).toBe(true)
   })

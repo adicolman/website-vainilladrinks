@@ -31,7 +31,7 @@ const etiqueta = computed(
     />
     <div class="card-body flex flex-1 flex-col p-2.5 lg:p-5">
       <p
-        :class="esPortada ? 'text-[8px] lg:text-[9px]' : 'text-[8px] lg:text-[10px]'"
+        :class="esPortada ? 'text-[9px] lg:text-[10px]' : 'text-[9px] lg:text-[11px]'"
         class="font-extrabold uppercase tracking-wider text-[#12396E]"
       >
         {{ etiqueta }}
@@ -49,8 +49,8 @@ const etiqueta = computed(
       <p
         :class="
           esPortada
-            ? 'mt-1 text-[8px] lg:mt-1.5 lg:text-[11px]'
-            : 'mt-1 text-[8px] lg:mt-2 lg:text-[12px]'
+            ? 'mt-1 text-[9px] lg:mt-1.5 lg:text-[12px]'
+            : 'mt-1 text-[9px] lg:mt-2 lg:text-[13px]'
         "
         class="text-[#12396E]/80"
       >
