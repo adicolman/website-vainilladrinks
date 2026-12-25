@@ -11,12 +11,12 @@ const urlEsc = armarUrlWhatsApp(
 
 <template>
   <footer class="bg-[#FFF9EE] text-[#12396E]">
-    <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-12 sm:px-8 lg:px-16">
+    <div class="mx-auto max-w-[1440px] px-6 pb-6 pt-14 sm:px-8 lg:px-16">
       <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
         <img
           src="/fotos/logo-navidad.png"
           alt="Vainilla Drinks"
-          class="h-[120px] w-auto shrink-0 self-start"
+          class="-ml-[15px] h-[148px] w-auto shrink-0 self-start"
         />
 
         <p class="text-[28px] font-extrabold leading-[1.1] lg:text-[35px]">

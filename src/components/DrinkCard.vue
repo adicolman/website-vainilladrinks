@@ -29,7 +29,7 @@ const etiqueta = computed(
       class="card-media w-full object-cover"
       loading="lazy"
     />
-    <div class="card-body flex flex-1 flex-col p-2.5 lg:p-5">
+    <div class="card-body flex flex-1 flex-col p-3.5 lg:p-5">
       <p
         :class="esPortada ? 'text-[9px] lg:text-[10px]' : 'text-[9px] lg:text-[11px]'"
         class="font-extrabold uppercase tracking-wider text-[#12396E]"
@@ -40,8 +40,8 @@ const etiqueta = computed(
         class="card-titulo font-extrabold leading-tight text-[#12396E]"
         :class="
           esPortada
-            ? 'mt-0.5 text-[14px] lg:mt-1.5 lg:text-[23px]'
-            : 'mt-0.5 text-[14px] lg:mt-2 lg:text-[27px]'
+            ? 'mt-1 text-[14px] lg:mt-1.5 lg:text-[23px]'
+            : 'mt-1 text-[14px] lg:mt-2 lg:text-[27px]'
         "
       >
         {{ trago.nombre }}
@@ -49,14 +49,16 @@ const etiqueta = computed(
       <p
         :class="
           esPortada
-            ? 'mt-1 text-[9px] lg:mt-1.5 lg:text-[12px]'
-            : 'mt-1 text-[9px] lg:mt-2 lg:text-[13px]'
+            ? 'mt-1.5 text-[9px] lg:mt-1.5 lg:text-[12px]'
+            : 'mt-1.5 text-[9px] lg:mt-2 lg:text-[13px]'
         "
         class="text-[#12396E]/80"
       >
         {{ trago.descripcion }}
       </p>
-      <div class="card-fila mt-auto flex items-center justify-between gap-2 pt-2.5 lg:gap-3 lg:pt-5">
+      <div
+        class="card-fila mt-auto flex flex-col items-start gap-3.5 pt-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:pt-5"
+      >
         <span
           class="card-precio font-extrabold text-[#12396E]"
           :class="esPortada ? 'text-[13px] lg:text-[18px]' : 'text-[13px] lg:text-[20px]'"

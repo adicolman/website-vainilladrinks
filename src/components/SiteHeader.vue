@@ -35,7 +35,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
 
 <template>
   <header class="sticky top-0 z-40 border-b border-[#E3DDCE]/60 bg-[#FFF9EE]/95 backdrop-blur">
-    <div class="mx-auto flex h-[104px] max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:px-16">
+    <div class="mx-auto flex h-[104px] max-w-[1440px] items-center gap-6 px-6 sm:px-8 lg:px-16">
       <router-link to="/" class="shrink-0" aria-label="Vainilla Drinks — inicio">
         <img
           src="/fotos/logo-navidad.png"
@@ -62,14 +62,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
           class="hidden rounded-full bg-[#12396E] px-6 py-3.5 text-[13px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:inline-block"
         >
           Encontrá tu favorito ↗
-        </router-link>
-
-        <!-- CTA móvil del frame qh0Of -->
-        <router-link
-          to="/tragos"
-          class="rounded-full bg-[#12396E] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#0d2c58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12396E] lg:hidden"
-        >
-          Ver carta
         </router-link>
 
         <!-- Carrito: a la derecha del botón -->
@@ -109,13 +101,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alPulsarTecla))
     <!-- Panel del menú móvil -->
     <nav
       v-if="menuAbierto"
-      class="border-t border-[#E3DDCE]/60 bg-[#FFF9EE] px-5 py-4 lg:hidden"
+      class="border-t border-[#E3DDCE]/60 bg-[#FFF9EE] px-6 py-5 lg:hidden"
       aria-label="Menú móvil"
     >
       <router-link
         to="/"
         :class="claseLink('/')"
-        class="block py-2.5 text-[15px] text-[#12396E]"
+        class="mb-2 block py-2.5 text-[15px] text-[#12396E]"
         @click="cerrarMenu"
       >
         Inicio

@@ -60,7 +60,7 @@ function cambiarPagina(p) {
 
 <template>
   <section class="bg-white">
-    <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-16 lg:py-12">
+    <div class="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-16 lg:py-20">
       <div>
         <p class="text-[10px] font-bold uppercase tracking-wide text-[#12396E] lg:text-[11px]">
           LA CARTA
@@ -90,7 +90,7 @@ function cambiarPagina(p) {
       </template>
 
       <template v-else>
-        <div class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6">
+        <div class="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
           <DrinkCard
             v-for="trago in visibles"
             :key="trago.id"
