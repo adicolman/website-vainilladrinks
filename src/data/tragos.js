@@ -66,7 +66,7 @@ export const tragos = [
     descripcion: 'Gin · sprite',
     precio: '$7.000',
     color: '#E9AFC2',
-    foto: '/fotos/london-pink.jpg',
+    foto: '/fotos/london-pink.webp',
   },
   {
     id: 'baileys-oreo',

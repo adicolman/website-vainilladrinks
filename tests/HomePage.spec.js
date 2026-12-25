@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils'
 import App from '../src/App.vue'
 import DrinkCard from '../src/components/DrinkCard.vue'
 import { router } from '../src/router'
+import { ui } from '../src/stores/ui'
 
 describe('HomePage', () => {
   it('renderiza hero, 6 tarjetas, promo y footer verbatim', async () => {
@@ -32,8 +33,8 @@ describe('HomePage', () => {
 
     // promo
     expect(w.text()).toContain('UNA NUEVA TENTACIÓN EN VAINILLA')
-    expect(w.text()).toContain('ALGO NUEVO')
-    expect(w.text()).toContain('LLEGÓ PARA QUEDARSE.')
+    expect(w.text()).toContain('UN SABOR QUE VAS')
+    expect(w.text()).toContain('A QUERER REPETIR')
     expect(w.text()).toContain('Nuevos sabores, nuevas mezclas y una excusa más para disfrutar.')
     expect(w.text()).toContain('Porque siempre hay lugar para descubrir algo rico.')
     expect(w.text()).toContain('Conocé la novedad')
@@ -48,6 +49,16 @@ describe('HomePage', () => {
     expect(w.findAllComponents(DrinkCard)).toHaveLength(6)
     expect(w.text()).not.toContain('Cookies & Cream')
     expect(w.text()).not.toContain('Limonada rosa')
+  })
+
+  it('Conocé la novedad abre el detalle de Sex on the Beach', async () => {
+    router.push('/')
+    await router.isReady()
+    const w = mount(App, { global: { plugins: [router] } })
+    const boton = w.findAll('button').find((b) => b.text().includes('Conocé la novedad'))
+    await boton.trigger('click')
+    expect(ui.detalle?.id).toBe('sex-on-the-beach')
+    ui.detalle = null
   })
 
   it('el hero usa la imagen de navidad para móvil y escritorio', async () => {
