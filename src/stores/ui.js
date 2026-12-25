@@ -8,4 +8,6 @@ export const ui = reactive({
   detalle: null,
   /** @type {boolean} drawer del carrito abierto */
   drawerAbierto: false,
+  /** @type {{ id: number, texto: string } | null} aviso temporal al agregar en móvil */
+  aviso: null,
 })

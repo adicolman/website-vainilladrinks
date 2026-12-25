@@ -32,11 +32,24 @@ function cerrar() {
   ui.detalle = null
 }
 
+function esMovil() {
+  if (typeof window.matchMedia === 'function') {
+    return window.matchMedia('(max-width: 1023px)').matches
+  }
+  return window.innerWidth < 1024
+}
+
 function agregar() {
   if (!ui.detalle) return
-  carrito.agregar(ui.detalle, cantidad.value)
+  const trago = ui.detalle
+  carrito.agregar(trago, cantidad.value)
   ui.detalle = null
-  ui.drawerAbierto = true
+  if (esMovil()) {
+    ui.drawerAbierto = false
+    ui.aviso = { id: Date.now(), texto: `${trago.nombre} se sumó a tu pedido` }
+  } else {
+    ui.drawerAbierto = true
+  }
 }
 
 onBeforeUnmount(() => {
@@ -104,15 +117,10 @@ onBeforeUnmount(() => {
           {{ ui.detalle.descripcion }}
         </p>
 
-        <!-- Precio: móvil = "$6.500 · ilustrativo", escritorio = precio + nota (discrepancia #4) -->
         <div class="mt-2.5 lg:mt-7">
-          <p class="text-[14px] font-extrabold text-[#12396E] lg:hidden">
-            {{ ui.detalle.precio }} · ilustrativo
-          </p>
-          <p class="hidden text-[24px] font-extrabold text-[#12396E] lg:block">
+          <p class="text-[14px] font-extrabold text-[#12396E] lg:text-[24px]">
             {{ ui.detalle.precio }}
           </p>
-          <p class="hidden text-[11px] text-[#546B85] lg:mt-1.5 lg:block">Precio ilustrativo</p>
         </div>
 
         <p class="dlg-cantidad mt-5 text-[11px] font-bold text-[#12396E] lg:mt-[59px] lg:text-[13px]">

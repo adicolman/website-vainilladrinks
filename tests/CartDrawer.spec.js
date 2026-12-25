@@ -28,7 +28,8 @@ describe('CartDrawer', () => {
     await nextTick()
 
     expect(w.text()).toContain('Baileys Helado')
-    expect(w.text()).toContain('$8.500 · ilustrativo')
+    expect(w.text()).toContain('$8.500')
+    expect(w.text()).not.toContain('ilustrativo')
     expect(w.text()).toContain('No es una compra confirmada.')
     expect(w.text()).toContain('Consultar por WhatsApp')
 

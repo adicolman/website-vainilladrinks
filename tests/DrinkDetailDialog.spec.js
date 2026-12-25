@@ -12,6 +12,7 @@ describe('DrinkDetailDialog', () => {
     useCarrito().vaciar()
     ui.detalle = null
     ui.drawerAbierto = false
+    ui.aviso = null
   })
 
   it('muestra el trago, agrega al carrito y abre el drawer', async () => {
@@ -22,7 +23,8 @@ describe('DrinkDetailDialog', () => {
     expect(w.text()).toContain('Baileys Helado')
     expect(w.text()).toContain('FROZEN')
     expect(w.text()).toContain('Baileys · helado de chocolate · crema')
-    expect(w.text()).toContain('$8.500 · ilustrativo')
+    expect(w.text()).toContain('$8.500')
+    expect(w.text()).not.toContain('ilustrativo')
     expect(w.text()).toContain('Cantidad')
     expect(w.text()).toContain('Agregar al pedido')
 
@@ -30,6 +32,26 @@ describe('DrinkDetailDialog', () => {
     expect(useCarrito().items[0]).toMatchObject({ id: 'baileys-helado', cantidad: 1 })
     expect(ui.detalle).toBeNull()
     expect(ui.drawerAbierto).toBe(true)
+  })
+
+  it('en móvil agrega sin abrir el carrito y muestra un aviso', async () => {
+    const innerWidthOriginal = window.innerWidth
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 })
+    try {
+      const w = mount(DrinkDetailDialog, { global: { plugins: [router] } })
+      ui.detalle = tragos[0]
+      await nextTick()
+
+      await w.get('[data-test="agregar"]').trigger('click')
+
+      expect(useCarrito().items[0]).toMatchObject({ id: 'baileys-helado', cantidad: 1 })
+      expect(ui.detalle).toBeNull()
+      expect(ui.drawerAbierto).toBe(false)
+      expect(ui.aviso.texto).toContain('Baileys Helado')
+      expect(ui.aviso.texto).toContain('se sumó a tu pedido')
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: innerWidthOriginal })
+    }
   })
 
   it('no renderiza nada sin trago seleccionado', () => {

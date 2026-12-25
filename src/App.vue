@@ -3,9 +3,11 @@ import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import DrinkDetailDialog from './components/DrinkDetailDialog.vue'
 import CartDrawer from './components/CartDrawer.vue'
+import ToastAviso from './components/ToastAviso.vue'
 import { ui } from './stores/ui'
 
 function abrirCarrito() {
+  ui.aviso = null
   ui.drawerAbierto = true
 }
 </script>
@@ -19,5 +21,6 @@ function abrirCarrito() {
     <SiteFooter />
     <DrinkDetailDialog />
     <CartDrawer />
+    <ToastAviso />
   </div>
 </template>

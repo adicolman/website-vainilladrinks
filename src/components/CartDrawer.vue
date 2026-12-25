@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
               {{ item.nombre }}
             </p>
             <p v-if="item.precio" class="mt-1 text-[11px] text-[#546B85] lg:text-[13px]">
-              {{ item.precio }} · ilustrativo
+              {{ item.precio }}
             </p>
             <div class="mt-2 flex items-center lg:mt-4">
               <QtyStepper

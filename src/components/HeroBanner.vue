@@ -11,7 +11,7 @@
     </picture>
 
     <div
-      class="relative z-10 mx-auto max-w-[1440px] pl-4 pr-5 sm:pl-6 sm:pr-8 lg:pl-4 lg:pr-16"
+      class="relative z-10 mx-auto max-w-[1440px] pl-4 pr-5 sm:pl-6 sm:pr-8 lg:mx-0 lg:max-w-none lg:pl-4 lg:pr-16"
     >
       <div class="pt-9 lg:flex lg:h-[80vh] lg:items-center lg:py-0">
         <div>
